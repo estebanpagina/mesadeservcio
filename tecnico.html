@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Técnico - Mesa de Servicio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-user-cog"></i> Panel del Técnico</h1>
+                <p class="subtitle">Gestión de Servicios Asignados</p>
+                <div style="margin-top: 15px; display: flex; align-items: center; gap: 20px;">
+                    <span id="usuarioNombre"></span>
+                    <button class="btn btn-secondary" onclick="cerrarSesion()">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="mi-servicio">
+                <i class="fas fa-briefcase"></i> Mi Servicio Actual
+            </button>
+            <button class="tab-btn" data-tab="historial">
+                <i class="fas fa-history"></i> Historial
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Mi Servicio Actual -->
+            <section id="mi-servicio" class="tab-content active">
+                <div class="section-header">
+                    <h2><i class="fas fa-briefcase"></i> Mi Servicio Actual</h2>
+                </div>
+                
+                <div id="servicioActual" class="clientes-ordenes-container">
+                    <!-- Se cargará dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Historial -->
+            <section id="historial" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Historial de Servicios</h2>
+                </div>
+                
+                <div id="historialServicios" class="clientes-ordenes-container">
+                    <!-- Se cargará dinámicamente -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="data.js"></script>
+    <script src="emailService.js"></script>
+    <script src="auth.js"></script>
+    <script src="tecnico.js"></script>
+</body>
+</html>

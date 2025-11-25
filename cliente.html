@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Cliente - Mesa de Servicio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-user"></i> Panel del Cliente</h1>
+                <p class="subtitle">Solicita tus Servicios Técnicos</p>
+                <div style="margin-top: 15px; display: flex; align-items: center; gap: 20px;">
+                    <span id="usuarioNombre"></span>
+                    <button class="btn btn-secondary" onclick="cerrarSesion()">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="solicitar">
+                <i class="fas fa-plus-circle"></i> Solicitar Servicio
+            </button>
+            <button class="tab-btn" data-tab="mis-solicitudes">
+                <i class="fas fa-list"></i> Mis Solicitudes
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Solicitar Servicio -->
+            <section id="solicitar" class="tab-content active">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Solicitar Nuevo Servicio</h2>
+                </div>
+                
+                <form id="formSolicitud" onsubmit="crearSolicitud(event)" class="form-container">
+                    <div class="form-group">
+                        <label for="solicitudEquipo">Registrar Equipo *</label>
+                        <input type="text" id="solicitudEquipo" name="equipo" required 
+                               placeholder="Ej: Laptop Dell Inspiron 15, PC de escritorio HP, etc.">
+                        <small style="color: var(--text-secondary); margin-top: 5px; display: block;">
+                            Describe el equipo que necesita servicio
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="solicitudTecnico">Seleccionar Técnico *</label>
+                        <select id="solicitudTecnico" name="tecnico_id" required>
+                            <option value="">Seleccionar técnico...</option>
+                        </select>
+                        <div id="mensajeTecnicosNoDisponibles" style="display: none; margin-top: 10px; padding: 10px; background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 4px;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span id="textoMensajeTecnicos"></span>
+                        </div>
+                        <small style="color: var(--text-secondary); margin-top: 5px; display: block;">
+                            Solo se muestran técnicos disponibles (sin servicio activo)
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Servicios que Necesitas *</label>
+                        <div class="tabs-servicios" style="margin-bottom: 20px;">
+                            <button type="button" class="tab-servicio-btn active" data-tab-servicio="servicios" onclick="cambiarTabServicios('servicios')">
+                                <i class="fas fa-cogs"></i> Servicios
+                            </button>
+                            <button type="button" class="tab-servicio-btn" data-tab-servicio="capacitaciones" onclick="cambiarTabServicios('capacitaciones')">
+                                <i class="fas fa-graduation-cap"></i> Capacitaciones
+                            </button>
+                            <button type="button" class="tab-servicio-btn" data-tab-servicio="accesorios" onclick="cambiarTabServicios('accesorios')">
+                                <i class="fas fa-shopping-cart"></i> Accesorios
+                            </button>
+                        </div>
+                        
+                        <!-- Ventana Servicios -->
+                        <div id="ventana-servicios" class="ventana-servicios active">
+                            <div class="subcategoria-servicios">
+                                <h4 style="margin-bottom: 10px; color: var(--primary-color);">
+                                    <i class="fas fa-server"></i> Mantenimiento Hardware
+                                </h4>
+                                <div class="servicios-seleccion" id="serviciosMantenimientoHardware">
+                                    <!-- Se cargará dinámicamente -->
+                                </div>
+                            </div>
+                            <div class="subcategoria-servicios" style="margin-top: 20px;">
+                                <h4 style="margin-bottom: 10px; color: var(--primary-color);">
+                                    <i class="fas fa-bug"></i> Software Correctivo
+                                </h4>
+                                <div class="servicios-seleccion" id="serviciosSoftwareCorrectivo">
+                                    <!-- Se cargará dinámicamente -->
+                                </div>
+                            </div>
+                            <div class="subcategoria-servicios" style="margin-top: 20px;">
+                                <h4 style="margin-bottom: 10px; color: var(--primary-color);">
+                                    <i class="fas fa-shield-alt"></i> Preventivo de Software
+                                </h4>
+                                <div class="servicios-seleccion" id="serviciosPreventivoSoftware">
+                                    <!-- Se cargará dinámicamente -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Ventana Capacitaciones -->
+                        <div id="ventana-capacitaciones" class="ventana-servicios">
+                            <div class="servicios-seleccion" id="serviciosCapacitaciones">
+                                <!-- Se cargará dinámicamente -->
+                            </div>
+                            <div id="infoCapacitaciones" style="margin-top: 15px; padding: 15px; background: #eff6ff; border-left: 4px solid var(--primary-color); border-radius: 4px;">
+                                <p style="margin: 0; color: var(--text-primary);">
+                                    <i class="fas fa-info-circle"></i> 
+                                    <strong>Importante:</strong> Las capacitaciones tienen un costo de $27.000 por hora. 
+                                    Se requiere un abono de $10.000 por cada hora antes de confirmar la fecha, hora y lugar.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Ventana Accesorios -->
+                        <div id="ventana-accesorios" class="ventana-servicios">
+                            <div class="servicios-seleccion" id="serviciosAccesorios">
+                                <!-- Se cargará dinámicamente -->
+                            </div>
+                        </div>
+                        
+                        <div class="total-section" style="margin-top: 20px; padding: 15px; background: #f8fafc; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong style="font-size: 1.1rem;">Total: $<span id="totalSolicitud">0.00</span></strong>
+                                <div id="abonoCapacitaciones" style="display: none;">
+                                    <strong style="color: var(--warning-color);">Abono requerido: $<span id="abonoRequerido">0.00</span></strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="solicitudObservaciones">Observaciones o Descripción del Problema</label>
+                        <textarea id="solicitudObservaciones" name="observaciones" rows="4" 
+                                  placeholder="Describe el problema o servicio que necesitas..."></textarea>
+                    </div>
+
+                    <div class="modal-footer" style="border: none; padding: 0;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Enviar Solicitud
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Mis Solicitudes -->
+            <section id="mis-solicitudes" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Mis Solicitudes de Servicio</h2>
+                </div>
+                
+                <div id="misSolicitudes" class="clientes-ordenes-container">
+                    <!-- Se cargará dinámicamente -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- jsPDF para generar PDFs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="data.js"></script>
+    <script src="emailService.js"></script>
+    <script src="auth.js"></script>
+    <script src="cliente.js"></script>
+</body>
+</html>

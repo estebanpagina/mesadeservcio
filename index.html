@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa de Servicio - Davinson</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1><i class="fas fa-tools"></i> Mesa de Servicio</h1>
+            <p>Servicios Técnicos Profesionales en Sistemas</p>
+            <p style="font-size: 1.1rem; margin-top: 20px;">Soluciones tecnológicas confiables para tu negocio y hogar</p>
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px; flex-wrap: wrap;">
+                <button class="btn-hero" onclick="abrirModalLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+                <button class="btn-hero" onclick="abrirModalRegistro()" style="background: rgba(255,255,255,0.2); border: 2px solid white;">
+                    <i class="fas fa-user-plus"></i> Registrarse
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información de la Empresa -->
+    <section class="about-section">
+        <h2><i class="fas fa-building"></i> Nuestra Empresa</h2>
+        <div class="empresa-info" style="max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 40px;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h3 style="color: var(--primary-color); font-size: 2rem; margin-bottom: 15px;">
+                    <i class="fas fa-user-tie"></i> Davinson - Técnico en Sistemas
+                </h3>
+                <p style="font-size: 1.1rem; color: var(--text-secondary);">
+                    Especialistas en soluciones tecnológicas integrales
+                </p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                <div>
+                    <h4 style="color: var(--primary-color); margin-bottom: 10px;"><i class="fas fa-envelope"></i> Contacto</h4>
+                    <p><strong>Email:</strong> davinson.ms@sena.edu.co</p>
+                    <p><strong>Servicio:</strong> Disponible 24/7</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--primary-color); margin-bottom: 10px;"><i class="fas fa-bullseye"></i> Misión</h4>
+                    <p>Brindar servicios técnicos de calidad, solucionando problemas tecnológicos de manera eficiente y profesional.</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--primary-color); margin-bottom: 10px;"><i class="fas fa-eye"></i> Visión</h4>
+                    <p>Ser la empresa líder en servicios técnicos, reconocida por nuestra excelencia y compromiso con los clientes.</p>
+                </div>
+            </div>
+        </div>
+        
+        <h2 style="margin-top: 60px;"><i class="fas fa-info-circle"></i> ¿Por Qué Elegirnos?</h2>
+        <div class="about-content">
+            <div class="about-card">
+                <i class="fas fa-user-tie"></i>
+                <h3>Profesionales Certificados</h3>
+                <p>Contamos con técnicos altamente capacitados y certificados en sistemas, garantizando un servicio de calidad.</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-clock"></i>
+                <h3>Atención Rápida</h3>
+                <p>Respuesta inmediata a tus solicitudes. Trabajamos con eficiencia para resolver tus problemas técnicos.</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Garantía de Servicio</h3>
+                <p>Todos nuestros servicios cuentan con garantía. Tu satisfacción es nuestra prioridad.</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>Precios Justos</h3>
+                <p>Tarifas competitivas y transparentes. Sin costos ocultos, solo pagas por lo que necesitas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Showcase -->
+    <section class="services-showcase">
+        <div class="container">
+            <h2><i class="fas fa-cogs"></i> Nuestros Servicios</h2>
+            
+            <!-- Tabs de servicios -->
+            <div class="tabs-servicios" style="justify-content: center; margin-bottom: 30px;">
+                <button type="button" class="tab-servicio-btn active" data-tab-servicio="servicios" onclick="cambiarTabServiciosLanding('servicios')">
+                    <i class="fas fa-cogs"></i> Servicios
+                </button>
+                <button type="button" class="tab-servicio-btn" data-tab-servicio="capacitaciones" onclick="cambiarTabServiciosLanding('capacitaciones')">
+                    <i class="fas fa-graduation-cap"></i> Capacitaciones
+                </button>
+                <button type="button" class="tab-servicio-btn" data-tab-servicio="accesorios" onclick="cambiarTabServiciosLanding('accesorios')">
+                    <i class="fas fa-shopping-cart"></i> Accesorios
+                </button>
+            </div>
+            
+            <!-- Ventana Servicios -->
+            <div id="ventana-servicios-landing" class="ventana-servicios active">
+                <div class="subcategoria-servicios">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-color); text-align: center;">
+                        <i class="fas fa-server"></i> Mantenimiento Hardware
+                    </h3>
+                    <div class="services-grid-landing" id="serviciosMantenimientoHardwareLanding">
+                        <!-- Se cargará dinámicamente -->
+                    </div>
+                </div>
+                <div class="subcategoria-servicios" style="margin-top: 40px;">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-color); text-align: center;">
+                        <i class="fas fa-bug"></i> Software Correctivo
+                    </h3>
+                    <div class="services-grid-landing" id="serviciosSoftwareCorrectivoLanding">
+                        <!-- Se cargará dinámicamente -->
+                    </div>
+                </div>
+                <div class="subcategoria-servicios" style="margin-top: 40px;">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-color); text-align: center;">
+                        <i class="fas fa-shield-alt"></i> Preventivo de Software
+                    </h3>
+                    <div class="services-grid-landing" id="serviciosPreventivoSoftwareLanding">
+                        <!-- Se cargará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ventana Capacitaciones -->
+            <div id="ventana-capacitaciones-landing" class="ventana-servicios">
+                <div class="services-grid-landing" id="serviciosCapacitacionesLanding">
+                    <!-- Se cargará dinámicamente -->
+                </div>
+                <div style="margin-top: 30px; padding: 20px; background: #eff6ff; border-left: 4px solid var(--primary-color); border-radius: 8px; text-align: center;">
+                    <p style="margin: 0; color: var(--text-primary); font-size: 1.1rem;">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>Precio:</strong> $27.000 por hora
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Ventana Accesorios -->
+            <div id="ventana-accesorios-landing" class="ventana-servicios">
+                <div class="services-grid-landing" id="serviciosAccesoriosLanding">
+                    <!-- Se cargará dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>¿Necesitas Asistencia Técnica?</h2>
+            <p>Regístrate ahora y solicita nuestros servicios de forma rápida y sencilla</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-hero" onclick="abrirModalLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+                <button class="btn-hero" onclick="abrirModalRegistro()" style="background: rgba(255,255,255,0.2); border: 2px solid white;">
+                    <i class="fas fa-user-plus"></i> Crear Cuenta
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info -->
+    <section class="contact-info">
+        <div class="container">
+            <h3><i class="fas fa-envelope"></i> Información de Contacto</h3>
+            <p><i class="fas fa-building"></i> <strong>Davinson - Mesa de Servicio</strong></p>
+            <p><i class="fas fa-envelope"></i> davinson.ms@sena.edu.co</p>
+            <p><i class="fas fa-phone"></i> Disponible a través del sistema</p>
+            <p><i class="fas fa-globe"></i> Servicio disponible las 24 horas</p>
+        </div>
+    </section>
+
+    <!-- Modal Login -->
+    <div id="modalLogin" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</h3>
+                <span class="close" onclick="cerrarModalLogin()">&times;</span>
+            </div>
+            <form id="formLogin" onsubmit="iniciarSesion(event)">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> Email *</label>
+                    <input type="email" id="loginEmail" name="email" required 
+                           placeholder="davinson.ms@sena.edu.co">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Contraseña *</label>
+                    <input type="password" id="loginPassword" name="password" required
+                           placeholder="Ingresa tu contraseña">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModalLogin()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </button>
+                </div>
+            </form>
+            <div style="text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color);">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    ¿No tienes cuenta? 
+                    <a href="#" onclick="cerrarModalLogin(); abrirModalRegistro();" style="color: var(--primary-color); font-weight: bold;">Regístrate aquí</a>
+                </p>
+            </div>
+            <div id="loginError" class="error-message"></div>
+            <div id="loginSuccess" class="success-message"></div>
+        </div>
+    </div>
+
+    <!-- Modal Registro -->
+    <div id="modalRegistro" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Crear Cuenta</h3>
+                <span class="close" onclick="cerrarModalRegistro()">&times;</span>
+            </div>
+            <form id="formRegistro" onsubmit="registrarUsuario(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regCedula"><i class="fas fa-id-card"></i> Cédula *</label>
+                        <input type="text" id="regCedula" name="cedula" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regNombre"><i class="fas fa-user"></i> Nombre *</label>
+                        <input type="text" id="regNombre" name="nombre" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regApellido"><i class="fas fa-user"></i> Apellido *</label>
+                        <input type="text" id="regApellido" name="apellido" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail"><i class="fas fa-envelope"></i> Email *</label>
+                        <input type="email" id="regEmail" name="email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword"><i class="fas fa-lock"></i> Contraseña *</label>
+                    <input type="password" id="regPassword" name="password" required minlength="6">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regTelefono"><i class="fas fa-phone"></i> Teléfono</label>
+                        <input type="text" id="regTelefono" name="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="regCiudad"><i class="fas fa-map-marker-alt"></i> Ciudad</label>
+                        <input type="text" id="regCiudad" name="ciudad">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModalRegistro()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Registrarse
+                    </button>
+                </div>
+            </form>
+            <div style="text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color);">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    ¿Ya tienes cuenta? 
+                    <a href="#" onclick="cerrarModalRegistro(); abrirModalLogin();" style="color: var(--primary-color); font-weight: bold;">Inicia sesión aquí</a>
+                </p>
+            </div>
+            <div id="registroError" class="error-message"></div>
+            <div id="registroSuccess" class="success-message"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="data.js"></script>
+    <script src="emailService.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Cambiar tab de servicios en landing
+        function cambiarTabServiciosLanding(tab) {
+            // Actualizar botones
+            document.querySelectorAll('.tab-servicio-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-tab-servicio') === tab) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Actualizar ventanas
+            document.querySelectorAll('.ventana-servicios').forEach(ventana => {
+                ventana.classList.remove('active');
+            });
+            
+            document.getElementById(`ventana-${tab}-landing`).classList.add('active');
+        }
+
+        // Cargar servicios en la landing page
+        function cargarServiciosLanding() {
+            // Mantenimiento Hardware
+            const mantenimientoHardware = obtenerServiciosMantenimientoHardware();
+            const containerMH = document.getElementById('serviciosMantenimientoHardwareLanding');
+            containerMH.innerHTML = '';
+            mantenimientoHardware.forEach(servicio => {
+                const card = crearCardServicio(servicio);
+                containerMH.appendChild(card);
+            });
+            
+            // Software Correctivo
+            const softwareCorrectivo = obtenerServiciosSoftwareCorrectivo();
+            const containerSC = document.getElementById('serviciosSoftwareCorrectivoLanding');
+            containerSC.innerHTML = '';
+            softwareCorrectivo.forEach(servicio => {
+                const card = crearCardServicio(servicio);
+                containerSC.appendChild(card);
+            });
+            
+            // Preventivo de Software
+            const preventivoSoftware = obtenerServiciosPreventivoSoftware();
+            const containerPS = document.getElementById('serviciosPreventivoSoftwareLanding');
+            containerPS.innerHTML = '';
+            preventivoSoftware.forEach(servicio => {
+                const card = crearCardServicio(servicio);
+                containerPS.appendChild(card);
+            });
+            
+            // Capacitaciones
+            const capacitaciones = obtenerCapacitaciones();
+            const containerCap = document.getElementById('serviciosCapacitacionesLanding');
+            containerCap.innerHTML = '';
+            capacitaciones.forEach(servicio => {
+                const card = crearCardServicio(servicio, true);
+                containerCap.appendChild(card);
+            });
+            
+            // Accesorios
+            const accesorios = obtenerAccesorios();
+            const containerAcc = document.getElementById('serviciosAccesoriosLanding');
+            containerAcc.innerHTML = '';
+            accesorios.forEach(servicio => {
+                const card = crearCardServicio(servicio);
+                containerAcc.appendChild(card);
+            });
+        }
+        
+        // Crear card de servicio
+        function crearCardServicio(servicio, esCapacitacion = false) {
+            const card = document.createElement('div');
+            card.className = 'service-card-landing';
+            const precioTexto = esCapacitacion ? `$${formatearPrecio(servicio.precio)}/hora` : `$${formatearPrecio(servicio.precio)}`;
+            card.innerHTML = `
+                <h3>${servicio.nombre}</h3>
+                <div class="price">${precioTexto}</div>
+                <p class="description">${servicio.descripcion || 'Servicio profesional de calidad'}</p>
+            `;
+            return card;
+        }
+
+        function formatearPrecio(precio) {
+            return new Intl.NumberFormat('es-CO', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(precio);
+        }
+
+        // Funciones para abrir/cerrar modales
+        function abrirModalLogin() {
+            document.getElementById('modalLogin').classList.add('active');
+            document.getElementById('formLogin').reset();
+            ocultarMensajesLogin();
+        }
+
+        function cerrarModalLogin() {
+            document.getElementById('modalLogin').classList.remove('active');
+            document.getElementById('formLogin').reset();
+            ocultarMensajesLogin();
+        }
+
+        function abrirModalRegistro() {
+            document.getElementById('modalRegistro').classList.add('active');
+            document.getElementById('formRegistro').reset();
+            ocultarMensajesRegistro();
+        }
+
+        function cerrarModalRegistro() {
+            document.getElementById('modalRegistro').classList.remove('active');
+            document.getElementById('formRegistro').reset();
+            ocultarMensajesRegistro();
+        }
+
+        function ocultarMensajesLogin() {
+            document.getElementById('loginError').classList.remove('show');
+            document.getElementById('loginSuccess').classList.remove('show');
+        }
+
+        function ocultarMensajesRegistro() {
+            document.getElementById('registroError').classList.remove('show');
+            document.getElementById('registroSuccess').classList.remove('show');
+        }
+
+        // Iniciar sesión desde el modal
+        function iniciarSesion(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const usuarios = obtenerUsuarios();
+            const usuario = usuarios.find(u => u.email === email && u.password === password);
+
+            if (usuario) {
+                sessionStorage.setItem('usuario', JSON.stringify(usuario));
+                mostrarMensajeLogin('success', 'Login exitoso. Redirigiendo...');
+                setTimeout(() => {
+                    if (usuario.rol === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else if (usuario.rol === 'tecnico') {
+                        window.location.href = 'tecnico.html';
+                    } else {
+                        window.location.href = 'cliente.html';
+                    }
+                }, 500);
+            } else {
+                mostrarMensajeLogin('error', 'Email o contraseña incorrectos');
+            }
+        }
+
+        // Registrar usuario desde el modal
+        function registrarUsuario(event) {
+            event.preventDefault();
+            
+            const usuarios = obtenerUsuarios();
+            const clientes = obtenerClientes();
+            
+            const nuevoUsuario = {
+                id: usuarios.length > 0 ? Math.max(...usuarios.map(u => u.id)) + 1 : 1,
+                email: document.getElementById('regEmail').value,
+                password: document.getElementById('regPassword').value,
+                nombre: document.getElementById('regNombre').value,
+                apellido: document.getElementById('regApellido').value,
+                cedula: document.getElementById('regCedula').value,
+                telefono: document.getElementById('regTelefono').value || '',
+                ciudad: document.getElementById('regCiudad').value || '',
+                direccion: '',
+                rol: 'cliente',
+                fecha_registro: new Date().toISOString()
+            };
+
+            // Verificar si el email ya existe
+            if (usuarios.some(u => u.email === nuevoUsuario.email)) {
+                mostrarMensajeRegistro('error', 'El email ya está registrado');
+                return;
+            }
+
+            // Verificar si la cédula ya existe
+            if (usuarios.some(u => u.cedula === nuevoUsuario.cedula)) {
+                mostrarMensajeRegistro('error', 'La cédula ya está registrada');
+                return;
+            }
+
+            // Agregar usuario
+            usuarios.push(nuevoUsuario);
+            guardarUsuarios(usuarios);
+
+            // Agregar cliente
+            const nuevoCliente = {
+                id: clientes.length > 0 ? Math.max(...clientes.map(c => c.id)) + 1 : 1,
+                cedula: nuevoUsuario.cedula,
+                nombre: nuevoUsuario.nombre,
+                apellido: nuevoUsuario.apellido,
+                nombre_completo: `${nuevoUsuario.nombre} ${nuevoUsuario.apellido}`,
+                email: nuevoUsuario.email,
+                telefono: nuevoUsuario.telefono,
+                ciudad: nuevoUsuario.ciudad,
+                direccion: nuevoUsuario.direccion,
+                fecha_registro: new Date().toISOString()
+            };
+            clientes.push(nuevoCliente);
+            guardarClientes(clientes);
+
+            mostrarMensajeRegistro('success', 'Registro exitoso. Redirigiendo...');
+            
+            // Enviar correo de bienvenida
+            if (typeof enviarCorreo !== 'undefined') {
+                const correoHTML = correoBienvenida(nuevoCliente);
+                enviarCorreo(nuevoCliente.email, nuevoCliente.nombre_completo, '¡Bienvenido a Mesa de Servicio!', correoHTML)
+                    .then(enviado => {
+                        if (enviado) {
+                            console.log('Correo de bienvenida enviado');
+                        }
+                    });
+            }
+            
+            setTimeout(() => {
+                sessionStorage.setItem('usuario', JSON.stringify(nuevoUsuario));
+                window.location.href = 'cliente.html';
+            }, 1000);
+        }
+
+        function mostrarMensajeLogin(tipo, mensaje) {
+            const errorDiv = document.getElementById('loginError');
+            const successDiv = document.getElementById('loginSuccess');
+            
+            if (tipo === 'error') {
+                errorDiv.textContent = mensaje;
+                errorDiv.classList.add('show');
+                successDiv.classList.remove('show');
+            } else {
+                successDiv.textContent = mensaje;
+                successDiv.classList.add('show');
+                errorDiv.classList.remove('show');
+            }
+        }
+
+        function mostrarMensajeRegistro(tipo, mensaje) {
+            const errorDiv = document.getElementById('registroError');
+            const successDiv = document.getElementById('registroSuccess');
+            
+            if (tipo === 'error') {
+                errorDiv.textContent = mensaje;
+                errorDiv.classList.add('show');
+                successDiv.classList.remove('show');
+            } else {
+                successDiv.textContent = mensaje;
+                successDiv.classList.add('show');
+                errorDiv.classList.remove('show');
+            }
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', cargarServiciosLanding);
+    </script>
+</body>
+</html>

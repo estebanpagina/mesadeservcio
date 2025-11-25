@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mesa de Servicio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            padding: 20px;
+        }
+        .login-box {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: slideUp 0.5s ease;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        .login-header .logo {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: var(--bg-color);
+            padding: 5px;
+            border-radius: 10px;
+        }
+        .login-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+        .login-tab.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        .login-form {
+            display: none;
+        }
+        .login-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .error-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .error-message.show {
+            display: block;
+        }
+        .success-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background: #d1fae5;
+            color: #065f46;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="logo"><i class="fas fa-tools"></i></div>
+                <h1>Mesa de Servicio</h1>
+                <p>Iniciar Sesión o Registrarse</p>
+            </div>
+
+            <div class="login-tabs">
+                <button class="login-tab active" onclick="mostrarFormulario('login')">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="login-tab" onclick="mostrarFormulario('registro')">
+                    <i class="fas fa-user-plus"></i> Registro
+                </button>
+            </div>
+
+            <!-- Formulario de Login -->
+            <form id="formLogin" class="login-form active" onsubmit="iniciarSesion(event)">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> Email *</label>
+                    <input type="email" id="loginEmail" name="email" required autocomplete="username" 
+                           placeholder="davinson.ms@sena.edu.co">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Contraseña *</label>
+                    <input type="password" id="loginPassword" name="password" required autocomplete="current-password"
+                           placeholder="Ingresa tu contraseña">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+            </form>
+
+            <!-- Formulario de Registro -->
+            <form id="formRegistro" class="login-form" onsubmit="registrarUsuario(event)">
+                <div class="form-group">
+                    <label for="regCedula"><i class="fas fa-id-card"></i> Cédula *</label>
+                    <input type="text" id="regCedula" name="cedula" required>
+                </div>
+                <div class="form-group">
+                    <label for="regNombre"><i class="fas fa-user"></i> Nombre *</label>
+                    <input type="text" id="regNombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="regApellido"><i class="fas fa-user"></i> Apellido *</label>
+                    <input type="text" id="regApellido" name="apellido" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail"><i class="fas fa-envelope"></i> Email *</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword"><i class="fas fa-lock"></i> Contraseña *</label>
+                    <input type="password" id="regPassword" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="regTelefono"><i class="fas fa-phone"></i> Teléfono</label>
+                    <input type="text" id="regTelefono" name="telefono">
+                </div>
+                <div class="form-group">
+                    <label for="regCiudad"><i class="fas fa-map-marker-alt"></i> Ciudad</label>
+                    <input type="text" id="regCiudad" name="ciudad">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    <i class="fas fa-user-plus"></i> Registrarse
+                </button>
+                <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--text-secondary);">
+                    Al registrarte, podrás solicitar servicios técnicos
+                </p>
+            </form>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
